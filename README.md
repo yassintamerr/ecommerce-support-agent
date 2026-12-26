@@ -1,9 +1,9 @@
-# E-Commerce Order Support Agent (Agentic AI Capstone)
+# E-Commerce Order Support Agent 
 
 A multi-agent e-commerce customer support system built with **FastAPI**, **LangGraph**, **MCP**, **OpenTelemetry + Grafana**, and dual free-tier LLM routing (**Gemini + Groq**).
 
 ## Quick Start (One Command)
-1. Copy `.env.example` to `.env` and add your free-tier `GEMINI_API_KEY` and/or `GROQ_API_KEY`:
+1. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` and/or `GROQ_API_KEY`:
    ```bash
    cp .env.example .env
    ```
