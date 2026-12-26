@@ -1,0 +1,33 @@
+# Core API & UI
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+httpx==0.28.1
+
+# LLM SDKs (Gemini + Groq)
+google-genai==1.2.0
+groq==0.15.0
+
+# Agent Orchestration & MCP
+langgraph==0.2.62
+mcp==1.2.1
+
+# Retrieval & Memory (local, zero API quota cost)
+rank-bm25==0.2.2
+numpy==2.2.1
+scikit-learn==1.6.1
+
+# Observability (OpenTelemetry)
+opentelemetry-api==1.29.0
+opentelemetry-sdk==1.29.0
+opentelemetry-exporter-otlp-proto-grpc==1.29.0
+opentelemetry-instrumentation-fastapi==0.50b0
+
+# Evaluation & Stats
+scipy==1.15.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0

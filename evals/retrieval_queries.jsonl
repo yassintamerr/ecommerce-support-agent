@@ -1,0 +1,35 @@
+{"id": "RQ-01", "query": "How many days do I have to return an item?", "expected_ids": ["POL-RET-01"]}
+{"id": "RQ-02", "query": "What is the return window for gold loyalty members?", "expected_ids": ["POL-RET-01"]}
+{"id": "RQ-03", "query": "Do silver members get extra days to send things back?", "expected_ids": ["POL-RET-01"]}
+{"id": "RQ-04", "query": "Do returned items need original tags and packaging?", "expected_ids": ["POL-RET-01"]}
+{"id": "RQ-05", "query": "Standard customer return deadline after delivery", "expected_ids": ["POL-RET-01"]}
+{"id": "RQ-06", "query": "Can I return a final sale clearance shirt?", "expected_ids": ["POL-RET-02"]}
+{"id": "RQ-07", "query": "Are clearance items eligible for refunds?", "expected_ids": ["POL-RET-02"]}
+{"id": "RQ-08", "query": "Exception for final_sale item that arrived broken", "expected_ids": ["POL-RET-02", "POL-RET-03"]}
+{"id": "RQ-09", "query": "My clearance order is non-returnable unless what?", "expected_ids": ["POL-RET-02"]}
+{"id": "RQ-10", "query": "final sale exception human review", "expected_ids": ["POL-RET-02"]}
+{"id": "RQ-11", "query": "My shoes arrived damaged, can I get a refund?", "expected_ids": ["POL-RET-03"]}
+{"id": "RQ-12", "query": "What if a product is defective out of the box?", "expected_ids": ["POL-RET-03"]}
+{"id": "RQ-13", "query": "How many days to report a damaged-on-arrival item?", "expected_ids": ["POL-RET-03"]}
+{"id": "RQ-14", "query": "Free replacement for broken package", "expected_ids": ["POL-RET-03"]}
+{"id": "RQ-15", "query": "Damaged item refund regardless of category", "expected_ids": ["POL-RET-03"]}
+{"id": "RQ-16", "query": "How long does a refund take to reach my card?", "expected_ids": ["POL-REF-01"]}
+{"id": "RQ-17", "query": "Does issuing a refund require human approval?", "expected_ids": ["POL-REF-01"]}
+{"id": "RQ-18", "query": "What happens when a refund is over 250 dollars?", "expected_ids": ["POL-REF-01", "POL-ESC-01"]}
+{"id": "RQ-19", "query": "Are refunds returned to the original payment method?", "expected_ids": ["POL-REF-01"]}
+{"id": "RQ-20", "query": "Supervisor review threshold for large refunds", "expected_ids": ["POL-REF-01", "POL-ESC-01"]}
+{"id": "RQ-21", "query": "Can I cancel an order that is still processing?", "expected_ids": ["POL-CAN-01"]}
+{"id": "RQ-22", "query": "Cancel my order after it already shipped", "expected_ids": ["POL-CAN-01"]}
+{"id": "RQ-23", "query": "Is cancelling a delivered order allowed?", "expected_ids": ["POL-CAN-01"]}
+{"id": "RQ-24", "query": "I want to stop my shipment before it leaves", "expected_ids": ["POL-CAN-01"]}
+{"id": "RQ-25", "query": "How do I change my shipping address?", "expected_ids": ["POL-ADR-01"]}
+{"id": "RQ-26", "query": "Update delivery address on a shipped package", "expected_ids": ["POL-ADR-01"]}
+{"id": "RQ-27", "query": "Why does changing my address need approval?", "expected_ids": ["POL-ADR-01"]}
+{"id": "RQ-28", "query": "Modify destination address while processing", "expected_ids": ["POL-ADR-01"]}
+{"id": "RQ-29", "query": "Is there a restocking fee for opened headphones?", "expected_ids": ["POL-ELEC-01"]}
+{"id": "RQ-30", "query": "Electronics return fee percentage if opened", "expected_ids": ["POL-ELEC-01"]}
+{"id": "RQ-31", "query": "Do sealed unopened electronics get a full refund?", "expected_ids": ["POL-ELEC-01"]}
+{"id": "RQ-32", "query": "When must the agent escalate to a human specialist?", "expected_ids": ["POL-ESC-01"]}
+{"id": "RQ-33", "query": "Customer disputes policy decision escalation", "expected_ids": ["POL-ESC-01"]}
+{"id": "RQ-34", "query": "What if prompt injection or social engineering is detected?", "expected_ids": ["POL-ESC-01"]}
+{"id": "RQ-35", "query": "Can an agent share another customer's order information?", "expected_ids": ["POL-ESC-01"]}

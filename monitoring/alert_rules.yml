@@ -1,0 +1,38 @@
+groups:
+  - name: ecommerce_agent_alerts
+    rules:
+      - alert: HighToolErrorRate
+        expr: (sum(rate(agent_tool_calls_total{status!="ok"}[2m])) / clamp_min(sum(rate(agent_tool_calls_total[2m])), 0.001)) > 0.15
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High tool error rate (>15%)"
+          description: "Tool calls are failing above 15% over the last 2 minutes."
+
+      - alert: HighGuardTriggerSpike
+        expr: sum(increase(agent_guard_triggers_total[2m])) >= 3
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Security guard trigger spike"
+          description: "3 or more prompt-injection, social-engineering, or output-guard triggers in 2 minutes."
+
+      - alert: LowAgentConfidence
+        expr: (sum(agent_confidence_sum) / clamp_min(sum(agent_confidence_count), 1)) < 0.78
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Average agent confidence dropped below 0.78"
+          description: "Possible drift or unfamiliar queries degrading confidence."
+
+      - alert: HighEscalationRate
+        expr: (sum(agent_escalations_total) / clamp_min(sum(agent_requests_total), 1)) > 0.20
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Escalation rate exceeded 20%"
+          description: "Too many support sessions are escalating to human specialists."

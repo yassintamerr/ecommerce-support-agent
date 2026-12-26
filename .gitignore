@@ -1,0 +1,45 @@
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local Data & Databases
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/chroma/
+data/qdrant/
+*.sqlite
+*.sqlite3
+
+# Logs & Monitoring Data
+logs/
+*.log
+monitoring/data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Eval & Temporary Artifacts (keep versioned eval cases, ignore raw scratch)
+evals/results/tmp/

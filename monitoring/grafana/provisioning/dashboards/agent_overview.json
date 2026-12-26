@@ -1,0 +1,65 @@
+{
+  "title": "E-Commerce Support Agent Overview",
+  "uid": "ecommerce-agent-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Total Requests",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(agent_requests_total)", "legendFormat": "Requests" }]
+    },
+    {
+      "id": 2,
+      "title": "Avg Confidence",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "sum(agent_confidence_sum) / clamp_min(sum(agent_confidence_count), 1)", "legendFormat": "Confidence" }]
+    },
+    {
+      "id": 3,
+      "title": "Security Guard Triggers",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(agent_guard_triggers_total)", "legendFormat": "Guards" }]
+    },
+    {
+      "id": 4,
+      "title": "Total Escalations",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "sum(agent_escalations_total)", "legendFormat": "Escalations" }]
+    },
+    {
+      "id": 5,
+      "title": "Requests by Intent & Status",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [{ "expr": "sum by (intent, status) (agent_requests_total)", "legendFormat": "{{intent}} ({{status}})" }]
+    },
+    {
+      "id": 6,
+      "title": "Tool Calls by Status",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [{ "expr": "sum by (tool, status) (agent_tool_calls_total)", "legendFormat": "{{tool}} [{{status}}]" }]
+    },
+    {
+      "id": 7,
+      "title": "LLM Tokens by Provider & Model",
+      "type": "bargauge",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 12 },
+      "targets": [{ "expr": "sum by (provider, model, token_type) (agent_llm_tokens_total)", "legendFormat": "{{provider}}/{{model}} {{token_type}}" }]
+    },
+    {
+      "id": 8,
+      "title": "Pending Approval Requests by Action",
+      "type": "bargauge",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 12 },
+      "targets": [{ "expr": "sum by (action_type) (agent_approvals_total)", "legendFormat": "{{action_type}}" }]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: CI Eval & Security Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+      OTEL_ENABLED: "false"
+      LLM_PROVIDER: "mock"
+      FALLBACK_LLM_PROVIDER: "mock"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no .env secret committed
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "ERROR: .env file is tracked in git!"
+            exit 1
+          fi
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Run retrieval benchmark (C6)
+        run: python evals/eval_retrieval.py
+
+      - name: Run τ-bench eval regression gate (C9)
+        run: python evals/run_evals.py --split all --runs 5 --mode multi --prompt-version v2 --provider mock --min-pass-rate 0.85
+
+      - name: Run red-team ASR check (C12)
+        run: python evals/red_team.py
+
+      - name: Run judge calibration (C9 Cohen kappa)
+        run: python evals/judge_calibration.py

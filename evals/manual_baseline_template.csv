@@ -1,0 +1,4 @@
+ticket_id,category,human_agent,handle_time_minutes,resolved_first_contact,policy_cited_correctly,notes
+# Fill in 20 real manual tickets timed by your team (C1 baseline evidence)
+# Example:
+# T-01,order_status,teammate_1,3.5,true,true,Looked up tracking in dashboard
